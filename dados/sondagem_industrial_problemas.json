@@ -1,1 +1,569 @@
-[]
+[
+  {
+    "ano": 2020,
+    "trimestre": "1T",
+    "competencia": "2020-1T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 29.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri20.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2020,
+    "trimestre": "1T",
+    "competencia": "2020-1T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 29.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri20.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2020,
+    "trimestre": "2T",
+    "competencia": "2020-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 36.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Industrial_2tri20.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2020,
+    "trimestre": "2T",
+    "competencia": "2020-2T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 35.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Industrial_2tri20.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2020,
+    "trimestre": "4T",
+    "competencia": "2020-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 38.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri20.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2020,
+    "trimestre": "4T",
+    "competencia": "2020-4T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 30.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri20.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "trimestre": "1T",
+    "competencia": "2021-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 60.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "trimestre": "1T",
+    "competencia": "2021-1T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 29.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri21.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "trimestre": "1T",
+    "competencia": "2021-1T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 21.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri21.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2021,
+    "trimestre": "1T",
+    "competencia": "2021-1T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 18.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri21.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2021,
+    "trimestre": "2T",
+    "competencia": "2021-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 53.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Industrial_2tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "trimestre": "2T",
+    "competencia": "2021-2T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 19.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Industrial_2tri21.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "trimestre": "3T",
+    "competencia": "2021-3T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 58.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Industrial_3tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "trimestre": "4T",
+    "competencia": "2021-4T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 37.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "trimestre": "4T",
+    "competencia": "2021-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 33.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri21.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "trimestre": "4T",
+    "competencia": "2021-4T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri21.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2021,
+    "trimestre": "4T",
+    "competencia": "2021-4T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 20.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri21.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2022,
+    "trimestre": "1T",
+    "competencia": "2022-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 31.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Industrial_1tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "trimestre": "2T",
+    "competencia": "2022-2T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 75.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho-Sond.-Industrial_2tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "trimestre": "2T",
+    "competencia": "2022-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 33.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho-Sond.-Industrial_2tri23.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2022,
+    "trimestre": "2T",
+    "competencia": "2022-2T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 33.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho-Sond.-Industrial_2tri23.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2022,
+    "trimestre": "3T",
+    "competencia": "2022-3T",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 32.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/03_setembro-Sond.-Industrial_3tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "trimestre": "3T",
+    "competencia": "2022-3T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 21.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/03_setembro-Sond.-Industrial_3tri23.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2022,
+    "trimestre": "4T",
+    "competencia": "2022-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 38.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/04_dezembro-Sond.-Industrial_4tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "trimestre": "4T",
+    "competencia": "2022-4T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 32.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/04_dezembro-Sond.-Industrial_4tri23.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2022,
+    "trimestre": "4T",
+    "competencia": "2022-4T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 21.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/04_dezembro-Sond.-Industrial_4tri23.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2022,
+    "trimestre": "4T",
+    "competencia": "2022-4T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 19.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/04_dezembro-Sond.-Industrial_4tri23.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2023,
+    "trimestre": "1T",
+    "competencia": "2023-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 56.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "trimestre": "1T",
+    "competencia": "2023-1T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 20.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Industrial_1tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2023,
+    "trimestre": "2T",
+    "competencia": "2023-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 49.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Industrial_2tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "trimestre": "2T",
+    "competencia": "2023-2T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 17.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Industrial_2tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2023,
+    "trimestre": "3T",
+    "competencia": "2023-3T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 32.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Industrial_3tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "trimestre": "3T",
+    "competencia": "2023-3T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 23.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Industrial_3tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2023,
+    "trimestre": "3T",
+    "competencia": "2023-3T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 18.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Industrial_3tri22.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2023,
+    "trimestre": "4T",
+    "competencia": "2023-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 34.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "trimestre": "4T",
+    "competencia": "2023-4T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 30.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2023,
+    "trimestre": "4T",
+    "competencia": "2023-4T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 30.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri22.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2023,
+    "trimestre": "4T",
+    "competencia": "2023-4T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 21.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Industrial_4tri22.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2024,
+    "trimestre": "1T",
+    "competencia": "2024-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 42.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Industrial_1tri24.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2024,
+    "trimestre": "1T",
+    "competencia": "2024-1T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 30.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Industrial_1tri24.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2024,
+    "trimestre": "1T",
+    "competencia": "2024-1T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 21.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Industrial_1tri24.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2024,
+    "trimestre": "2T",
+    "competencia": "2024-2T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 17.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho-Sond.-Industrial_2tri24.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2024,
+    "trimestre": "4T",
+    "competencia": "2024-4T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/04_dezembro-Sond.-Industrial_4tri24.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2024,
+    "trimestre": "4T",
+    "competencia": "2024-4T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 25.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/04_dezembro-Sond.-Industrial_4tri24.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2024,
+    "trimestre": "4T",
+    "competencia": "2024-4T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 18.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/04_dezembro-Sond.-Industrial_4tri24.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2025,
+    "trimestre": "1T",
+    "competencia": "2025-1T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 18.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/01_marco-Sond.-Industrial_1tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "trimestre": "2T",
+    "competencia": "2025-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 33.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/02_junho-Sond.-Industrial_1tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "trimestre": "2T",
+    "competencia": "2025-2T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 30.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/02_junho-Sond.-Industrial_1tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2025,
+    "trimestre": "2T",
+    "competencia": "2025-2T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 28.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/02_junho-Sond.-Industrial_1tri25.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2025,
+    "trimestre": "2T",
+    "competencia": "2025-2T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 25.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/02_junho-Sond.-Industrial_1tri25.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2025,
+    "trimestre": "3T",
+    "competencia": "2025-3T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 37.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/10/03_setembro-Sond.-Industrial_2tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "trimestre": "3T",
+    "competencia": "2025-3T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 28.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/10/03_setembro-Sond.-Industrial_2tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2025,
+    "trimestre": "4T",
+    "competencia": "2025-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 55.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/01/04_janeiro-Sond.-Industrial_4tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "trimestre": "4T",
+    "competencia": "2025-4T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 21.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/01/04_janeiro-Sond.-Industrial_4tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2026,
+    "trimestre": "1T",
+    "competencia": "2026-1T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 28.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/04/01_marco-Sond.-Industrial_1tri26.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2026,
+    "trimestre": "1T",
+    "competencia": "2026-1T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 28.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/04/01_marco-Sond.-Industrial_1tri26.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2026,
+    "trimestre": "2T",
+    "competencia": "2026-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 39.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/07/02_junho-Sond.-Industrial_2tri26.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2026,
+    "trimestre": "2T",
+    "competencia": "2026-2T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 33.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/07/02_junho-Sond.-Industrial_2tri26.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2026,
+    "trimestre": "2T",
+    "competencia": "2026-2T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 30.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/07/02_junho-Sond.-Industrial_2tri26.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2026,
+    "trimestre": "3T",
+    "competencia": "2026-3T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 29.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/10/03_setembro-Sond.-Industrial_3tri26.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2026,
+    "trimestre": "3T",
+    "competencia": "2026-3T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 29.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/10/03_setembro-Sond.-Industrial_3tri26.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2026,
+    "trimestre": "3T",
+    "competencia": "2026-3T",
+    "problema": "Taxa de câmbio",
+    "percentual_empresas_pct": 28.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/10/03_setembro-Sond.-Industrial_3tri26.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2026,
+    "trimestre": "3T",
+    "competencia": "2026-3T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 21.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/10/03_setembro-Sond.-Industrial_3tri26.pdf",
+    "ranking_problema": 4
+  }
+]
