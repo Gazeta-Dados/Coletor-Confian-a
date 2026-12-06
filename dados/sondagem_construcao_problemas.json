@@ -1,0 +1,1062 @@
+[
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2017",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 41.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2017",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 37.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2017",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 27.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2017",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 60.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2017",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 50.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2017",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 40.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2017,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2017",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 25.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-2.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 50.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 44.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 33.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 22.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 16.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 6
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2018",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 16.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 7
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 47.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 47.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 47.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 31.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 29.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 29.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 6
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2018",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 17.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 7
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 40.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 31.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 20.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 15.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 15.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 10.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 6
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 7.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 7
+  },
+  {
+    "ano": 2018,
+    "periodicidade": "mensal",
+    "periodo": "09",
+    "competencia": "Set/2018",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 3.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao-3.pdf",
+    "ranking_problema": 8
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 63.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 31.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 26.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 26.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 21.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 15.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 6
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 15.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 7
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "03",
+    "competencia": "Mar/2019",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 5.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03-marco-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 8
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "mensal",
+    "periodo": "06",
+    "competencia": "Jun/2019",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 5.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/06-junho-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2019-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 45.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2019-4T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 45.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2019-4T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 35.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2019-4T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 33.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2019,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2019-4T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 30.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/09-setembro-Sond.-Ind.-Construcao.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2020-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 56.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri20.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2020-1T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 56.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri20.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2020-1T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 30.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri20.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2020-1T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 27.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri20.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2020-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 36.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri20.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2020-2T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 36.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri20.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2020-4T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 31.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Ind.-Construcao_4tri20.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2020,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2020-4T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 26.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Ind.-Construcao_4tri20.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2021-1T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 30.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2021-1T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 20.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri21.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2021-2T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 55.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2021-2T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 33.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri21.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2021-2T",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri21.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2021-3T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 63.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Ind.-Construcao_3tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2021-3T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 31.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Ind.-Construcao_3tri21.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2021-3T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 23.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Ind.-Construcao_3tri21.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2021,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2021-4T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 22.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Ind.-Construcao_4tri21.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2022-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 55.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2022-1T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 46.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2022-1T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 33.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri22.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2022-1T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri22.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2022-1T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/01_marco-Sond.-Ind.-Construcao_1tri22.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2022-2T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 31.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2022-2T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 29.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/02_junho-Sond.-Ind.-Construcao_2tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2022-3T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 15.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/03_setembro-Sond.-Ind.-Construcao_3tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2022-4T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 35.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Ind.-Construcao_4tri22.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2022-4T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 35.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Ind.-Construcao_4tri22.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2022,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2022-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 28.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/02/04_dezembro-Sond.-Ind.-Construcao_4tri22.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2023-1T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 42.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Ind.-Construcao_1tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2023-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 26.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Ind.-Construcao_1tri23.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2023-2T",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 42.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho_Sond.-Ind.-Construcao_2tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2023-2T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 42.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho_Sond.-Ind.-Construcao_2tri23.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2023-2T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 35.7,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho_Sond.-Ind.-Construcao_2tri23.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2023-2T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 28.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho_Sond.-Ind.-Construcao_2tri23.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2023-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 28.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/02_junho_Sond.-Ind.-Construcao_2tri23.pdf",
+    "ranking_problema": 5
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2023-3T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 29.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/03_setembro_Sond.-Ind.-Construcao_3tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2023-4T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 28.6,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/04_dezembro_Sond.-Ind.-Construcao_4tri23.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2023,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2023-4T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 24.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/04_dezembro_Sond.-Ind.-Construcao_4tri23.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2024,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2024-1T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 45.5,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Ind.-Construcao_1tri24.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2024,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2024-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 36.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/01_marco-Sond.-Ind.-Construcao_1tri24.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2024,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2024-2T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 42.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/2024_2_Sondagem_Industrial_Construcao.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2024,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2024-2T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 26.3,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/2024_2_Sondagem_Industrial_Construcao.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2024,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2024-2T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 23.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/2024_2_Sondagem_Industrial_Construcao.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2024,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2024-2T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 21.1,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/2024_2_Sondagem_Industrial_Construcao.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2025-1T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 40.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/05/01_marco-Sond.-Ind.-Construcao_1tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2025-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 27.8,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/05/01_marco-Sond.-Ind.-Construcao_1tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2025-1T",
+    "problema": "Falta ou alto custo de trabalhador qualificado",
+    "percentual_empresas_pct": 27.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/05/01_marco-Sond.-Ind.-Construcao_1tri25.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2025-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 52.4,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/02_junho_Sond.-Ind.-Construcao_2tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2025-2T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 42.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2025/08/02_junho_Sond.-Ind.-Construcao_2tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2025-3T",
+    "problema": "Demanda interna insuficiente",
+    "percentual_empresas_pct": 26.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/03_setembro_Sond.-Ind.-Construcao_3tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2025-3T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 19.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/03_setembro_Sond.-Ind.-Construcao_3tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2025-3T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 12.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/03_setembro_Sond.-Ind.-Construcao_3tri25.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2025-4T",
+    "problema": "Taxa de juros elevada",
+    "percentual_empresas_pct": 29.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/04_dezembro_Sond.-Ind.-Construcao_4tri25.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2025-4T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 26.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/04_dezembro_Sond.-Ind.-Construcao_4tri25.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2025-4T",
+    "problema": "Burocracia excessiva",
+    "percentual_empresas_pct": 23.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/04_dezembro_Sond.-Ind.-Construcao_4tri25.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2025,
+    "periodicidade": "trimestral",
+    "periodo": "4T",
+    "competencia": "2025-4T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 11.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/02/04_dezembro_Sond.-Ind.-Construcao_4tri25.pdf",
+    "ranking_problema": 4
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2026-1T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 33.9,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/05/01_marco-Sond.-Ind.-Construcao_1tri26.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "1T",
+    "competencia": "2026-1T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 14.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/05/01_marco-Sond.-Ind.-Construcao_1tri26.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2026-2T",
+    "problema": "Inadimplência dos clientes",
+    "percentual_empresas_pct": 36.2,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/08/02_agosto-Sond.-Ind.-Construcao_2tri26.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2026-2T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 30.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/08/02_agosto-Sond.-Ind.-Construcao_2tri26.pdf",
+    "ranking_problema": 2
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "2T",
+    "competencia": "2026-2T",
+    "problema": "Falta de capital de giro",
+    "percentual_empresas_pct": 21.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/08/02_agosto-Sond.-Ind.-Construcao_2tri26.pdf",
+    "ranking_problema": 3
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2026-3T",
+    "problema": "Elevada carga tributária",
+    "percentual_empresas_pct": 21.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/11/03_setembro-Sond.-Ind.-Construcao_3tri26.pdf",
+    "ranking_problema": 1
+  },
+  {
+    "ano": 2026,
+    "periodicidade": "trimestral",
+    "periodo": "3T",
+    "competencia": "2026-3T",
+    "problema": "Insegurança jurídica",
+    "percentual_empresas_pct": 14.0,
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2026/11/03_setembro-Sond.-Ind.-Construcao_3tri26.pdf",
+    "ranking_problema": 2
+  }
+]
