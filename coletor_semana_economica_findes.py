@@ -23,8 +23,8 @@ try:
 except ImportError:
     TEM_PYPDF = False
 
-# Modos: 'mensal' (últimas semanas/ano atual), 'historico_completo', 'teste_rapido', 'apenas_tabular'
-MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal").strip().lower()
+# Modos: 'historico_completo' (padrão com checkpoint SHA-256), 'mensal', 'teste_rapido', 'apenas_tabular'
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "historico_completo").strip().lower()
 IGNORAR_CHECKPOINT = os.getenv("IGNORAR_CHECKPOINT", "false").lower() == "true"
 
 AGORA = datetime.now()
@@ -127,7 +127,6 @@ def extrair_metadados_titulo_semana(titulo, url, ano_fallback=None):
         if m_ed_url:
             num_ed = int(m_ed_url.group(1))
 
-    # Captura intervalo de datas (aceita espaços acidentais antes do ponto, ex: '27 .10.2025')
     t_sem_esp_ponto = re.sub(r"\s*\.\s*", ".", t)
     m_per = re.search(
         r"(\d{1,2})\.(\d{1,2})(?:\.(\d{2,4}))?\s*(?:a|-|–)\s*(\d{1,2})\.(\d{1,2})\.(\d{2,4})",
@@ -201,11 +200,11 @@ def localizar_edicoes_semana_economica():
 
         titulo_link = limpar_texto(a.get_text(" ", strip=True))
         nome_arq = os.path.basename(full_url.split("?")[0])
-        low_comb = normalizar_chave(f"{titulo_link} {nome_arq}")
+        card_pai = a.find_parent(["article", "div", "li", "section"])
+        texto_card = limpar_texto(card_pai.get_text(" ", strip=True)) if card_pai and len(card_pai.get_text()) < 300 else ""
+        low_comb = normalizar_chave(f"{titulo_link} {texto_card} {nome_arq}")
 
         if any(k in low_comb for k in ("privacidade", "lgpd", "compliance", "ouvidoria")):
-            continue
-        if not any(k in low_comb for k in ("edicao", "semana", "economica")):
             continue
 
         ano_painel = None
@@ -219,8 +218,9 @@ def localizar_edicoes_semana_economica():
                 break
             curr = curr.parent
 
+        titulo_completo = f"{titulo_link} {texto_card}".strip()
         num_ed, ano, mes_ref, dt_ini, dt_fim, per_str = extrair_metadados_titulo_semana(
-            titulo_link, full_url, ano_fallback=ano_painel
+            titulo_completo, full_url, ano_fallback=ano_painel
         )
         if not ano and not num_ed:
             continue
@@ -235,7 +235,7 @@ def localizar_edicoes_semana_economica():
             "data_inicio": dt_ini,
             "data_fim": dt_fim,
             "periodo_semana": per_str,
-            "titulo": titulo_link or nome_arq,
+            "titulo": titulo_link if len(titulo_link) >= 5 else (texto_card or nome_arq),
             "arquivo": nome_arq,
             "url": full_url,
         })
@@ -263,7 +263,6 @@ def filtrar_escopo_edicoes(todas_edicoes):
     if MODO_EXECUCAO == "teste_rapido":
         return todas_edicoes[:3]
     if MODO_EXECUCAO == "mensal":
-        # No modo regular, verifica o ano atual (ou as 8 edições mais recentes), usando checkpoint para não rebaixar
         anos_alvo = {ANO_ATUAL - 1, ANO_ATUAL} if MES_ATUAL == 1 else {ANO_ATUAL}
         selecionadas = [e for e in todas_edicoes if e["ano"] in anos_alvo]
         return selecionadas if selecionadas else todas_edicoes[:8]
@@ -343,7 +342,6 @@ def extrair_dados_semana(doc_pdf):
     texto_limpo = limpar_texto(texto_completo)
     sentencas = re.split(r"(?<=[.!?])\s+", texto_limpo)
 
-    # Agrupa sentenças por tema econômico
     por_tema = {}
     for s in sentencas:
         s_l = limpar_texto(s)
