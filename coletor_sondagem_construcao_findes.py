@@ -23,8 +23,8 @@ try:
 except ImportError:
     TEM_PYPDF = False
 
-# Modos: 'mensal', 'historico_completo', 'teste_rapido', 'apenas_tabular'
-MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal").strip().lower()
+# Modos: 'historico_completo' (padrão com checkpoint SHA-256), 'mensal', 'teste_rapido', 'apenas_tabular'
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "historico_completo").strip().lower()
 IGNORAR_CHECKPOINT = os.getenv("IGNORAR_CHECKPOINT", "false").lower() == "true"
 
 AGORA = datetime.now()
@@ -157,13 +157,11 @@ def extrair_periodo_construcao(texto, ano_fallback=None):
     m_ano = re.search(r"\b(20\d{2})\b", low)
     ano = int(m_ano.group(1)) if m_ano else ano_fallback
 
-    # 1. Trimestral (ex: '2º trimestre', '4o trim', '3T2025')
     m_tri = re.search(r"\b([1-4])\s*(?:o|º|°)?\s*(?:t(?:rim(?:estre)?)?)\b", low)
     if m_tri and ano:
         tri = int(m_tri.group(1))
         return ano, "trimestral", f"{tri}T", tri * 3, f"{ano}-{tri}T"
 
-    # 2. Mensal (ex: 'Outubro', 'Janeiro/2019')
     m_mes = re.search(
         r"\b(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro|"
         r"jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\b",
@@ -184,7 +182,6 @@ def localizar_edicoes_construcao():
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    # Mapeia abas/painéis de ano do WordPress/Elementor (2026, 2025, 2024...)
     mapa_anos_paineis = {}
     anos_tabs = []
     for el in soup.find_all(["button", "a", "div", "li", "span"]):
@@ -216,9 +213,11 @@ def localizar_edicoes_construcao():
 
         titulo_link = limpar_texto(a.get_text(" ", strip=True))
         nome_arq = os.path.basename(full_url.split("?")[0])
-        low_comb = normalizar_chave(f"{titulo_link} {nome_arq}")
+        card_pai = a.find_parent(["article", "div", "li", "section"])
+        texto_card = limpar_texto(card_pai.get_text(" ", strip=True)) if card_pai and len(card_pai.get_text()) < 300 else ""
+        low_comb = normalizar_chave(f"{titulo_link} {texto_card} {nome_arq}")
 
-        if not any(k in low_comb for k in ("sondagem", "construc", "edicao", "trimestre")):
+        if any(k in low_comb for k in ("privacidade", "lgpd", "compliance", "ouvidoria")):
             continue
 
         ano_painel = None
@@ -236,7 +235,7 @@ def localizar_edicoes_construcao():
         ano_upload = int(m_upload.group(1)) if m_upload else None
 
         ano, periodicidade, per_cod, ordem_per, comp = extrair_periodo_construcao(
-            titulo_link, ano_fallback=ano_painel or ano_upload
+            f"{titulo_link} {texto_card}", ano_fallback=ano_painel or ano_upload
         )
         if not per_cod:
             ano, periodicidade, per_cod, ordem_per, comp = extrair_periodo_construcao(
@@ -255,7 +254,7 @@ def localizar_edicoes_construcao():
             "periodo": per_cod,
             "ordem_periodo": ordem_per,
             "competencia": comp,
-            "titulo": titulo_link or nome_arq,
+            "titulo": titulo_link if len(titulo_link) >= 5 else (texto_card or nome_arq),
             "arquivo": nome_arq,
             "url": full_url,
         })
@@ -329,7 +328,6 @@ def extrair_metricas_construcao(doc_pdf):
     texto_limpo = limpar_texto(texto_completo)
     texto_norm = normalizar_chave(texto_limpo)
 
-    # Indicadores principais da Sondagem da Indústria da Construção (escala 0 a 100 pontos; UCO em %)
     atividade_es = buscar_valor_regex(
         texto_norm,
         [
@@ -404,7 +402,6 @@ def extrair_metricas_construcao(doc_pdf):
         ],
     )
 
-    # Metadados (amostra e período de coleta)
     amostra_total = None
     m_amostra = re.search(r"perfil da amostra[^:]*:\s*(\d+)\s*empresas", texto_limpo, flags=re.I)
     if m_amostra:
@@ -413,7 +410,6 @@ def extrair_metricas_construcao(doc_pdf):
     m_per = re.search(r"per[ií]odo de coleta\s*:\s*([^.\n]{5,65})", texto_limpo, flags=re.I)
     periodo_coleta = limpar_texto(m_per.group(1)) if m_per else ""
 
-    # Extração de tabelas estruturadas + fallback de tabela para preencher campos faltantes
     linhas_tabular = []
     for t_idx, tbl in enumerate(doc_pdf.get("tabelas", []), start=1):
         linhas = tbl.get("linhas") or []
@@ -444,7 +440,6 @@ def extrair_metricas_construcao(doc_pdf):
                     "url_pdf": doc_pdf.get("url", ""),
                 })
 
-                # Complementa os indicadores principais se vierem em tabela
                 if eh_indice_valido(v_num):
                     if "evolucao do nivel de atividade" in rot_norm and atividade_es is None:
                         atividade_es = v_num
@@ -455,7 +450,6 @@ def extrair_metricas_construcao(doc_pdf):
                     elif "intencao de investimento" in rot_norm and intencao_inv_es is None:
                         intencao_inv_es = v_num
 
-    # Extração do ranking de principais problemas enfrentados pela indústria da construção
     problemas_edicao = []
     problemas_conhecidos = [
         "Taxa de juros elevada",
