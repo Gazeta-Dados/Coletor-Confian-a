@@ -1,12 +1,77 @@
+name: Atualizar Pesquisas e Boletins Findes
+
+on:
+  schedule:
+    # Toda segunda-feira às 09:00 de Brasília (12:00 UTC) para capturar A Semana Econômica e novas pesquisas
+    - cron: '0 12 * * 1'
+  workflow_dispatch:
+    inputs:
+      pesquisa:
+        description: 'Qual pesquisa/boletim coletar'
+        required: true
+        default: 'todas'
+        type: choice
+        options:
+          - todas
+          - icei_es
+          - sondagem_industrial
+          - sondagem_construcao
+          - sondagem_especial
+          - semana_economica
+      modo:
+        description: 'Modo de execução (mensal, historico_completo, teste_rapido, apenas_tabular)'
+        required: true
+        default: 'mensal'
+        type: choice
+        options:
+          - mensal
+          - historico_completo
+          - teste_rapido
+          - apenas_tabular
+
+permissions:
+  contents: write
+
+env:
+  MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+  BRANCH: ${{ github.ref_name }}
+  GIT_NOME: 'Robô Pesquisas Findes'
+  GIT_EMAIL: 'robo@gazeta.dados'
+
+jobs:
+  coletar_icei:
+    name: ICEI-ES (Confiança Industrial)
+    if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'icei_es' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pdfplumber pypdf
+
+      - name: Executar coletor ICEI-ES
+        run: |
+          mkdir -p dados
+          python coletor_icei_findes.py
+
       - name: Commit e push ICEI-ES
         env:
-          BRANCH: ${{ github.ref_name }}
+          PADRAO: 'dados/icei_findes_*'
+          MENSAGEM: 'chore(findes): atualizar ICEI-ES [skip ci]'
         run: |
-          git config user.name 'Robô Pesquisas Findes'
-          git config user.email 'robo@gazeta.dados'
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
 
           shopt -s nullglob
-          arquivos=(dados/icei_findes_*)
+          arquivos=($PADRAO)
           if [ ${#arquivos[@]} -eq 0 ]; then
             echo "Nenhum arquivo gerado, nada a commitar."
             exit 0
@@ -18,7 +83,243 @@
             exit 0
           fi
 
-          git commit -m "chore(findes): atualizar ICEI-ES [skip ci]"
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  coletar_sondagem_industrial:
+    name: Sondagem Industrial (Geral)
+    if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'sondagem_industrial' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pdfplumber pypdf
+
+      - name: Executar coletor Sondagem Industrial
+        run: |
+          mkdir -p dados
+          python coletor_sondagem_industrial_findes.py
+
+      - name: Commit e push Sondagem Industrial
+        env:
+          PADRAO: 'dados/sondagem_industrial_*'
+          MENSAGEM: 'chore(findes): atualizar Sondagem Industrial [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          shopt -s nullglob
+          arquivos=($PADRAO)
+          if [ ${#arquivos[@]} -eq 0 ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -- "${arquivos[@]}"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  coletar_sondagem_construcao:
+    name: Sondagem Indústria da Construção
+    if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'sondagem_construcao' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pdfplumber pypdf
+
+      - name: Executar coletor Sondagem da Construção
+        run: |
+          mkdir -p dados
+          python coletor_sondagem_construcao_findes.py
+
+      - name: Commit e push Sondagem da Construção
+        env:
+          PADRAO: 'dados/sondagem_construcao_*'
+          MENSAGEM: 'chore(findes): atualizar Sondagem Construção [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          shopt -s nullglob
+          arquivos=($PADRAO)
+          if [ ${#arquivos[@]} -eq 0 ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -- "${arquivos[@]}"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  coletar_sondagem_especial:
+    name: Sondagem Especial (Temática)
+    if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'sondagem_especial' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pdfplumber pypdf
+
+      - name: Executar coletor Sondagem Especial
+        run: |
+          mkdir -p dados
+          python coletor_sondagem_especial_findes.py
+
+      - name: Commit e push Sondagem Especial
+        env:
+          PADRAO: 'dados/sondagem_especial_*'
+          MENSAGEM: 'chore(findes): atualizar Sondagem Especial [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          shopt -s nullglob
+          arquivos=($PADRAO)
+          if [ ${#arquivos[@]} -eq 0 ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -- "${arquivos[@]}"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
+
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              echo "Push feito na tentativa $i."
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            echo "Tentativa $i falhou, aguardando..."
+            sleep $((i * 5))
+          done
+
+          echo "::error::Não foi possível fazer push após 5 tentativas."
+          exit 1
+
+  coletar_semana_economica:
+    name: A Semana Econômica (Boletim Semanal)
+    if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'semana_economica' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4 pdfplumber pypdf
+
+      - name: Executar coletor A Semana Econômica
+        run: |
+          mkdir -p dados
+          python coletor_semana_economica_findes.py
+
+      - name: Commit e push A Semana Econômica
+        env:
+          PADRAO: 'dados/semana_economica_*'
+          MENSAGEM: 'chore(findes): atualizar A Semana Econômica [skip ci]'
+        run: |
+          git config user.name "$GIT_NOME"
+          git config user.email "$GIT_EMAIL"
+
+          shopt -s nullglob
+          arquivos=($PADRAO)
+          if [ ${#arquivos[@]} -eq 0 ]; then
+            echo "Nenhum arquivo gerado, nada a commitar."
+            exit 0
+          fi
+
+          git add -- "${arquivos[@]}"
+          if git diff --staged --quiet; then
+            echo "Sem mudanças nos dados."
+            exit 0
+          fi
+
+          git commit -m "$MENSAGEM"
 
           for i in 1 2 3 4 5; do
             if git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
