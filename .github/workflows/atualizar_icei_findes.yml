@@ -1,110 +1,177 @@
-name: Robô Conjuntura Econômica ES
-
-on:
-schedule:
-# Execução automática mensal (dia 12 às 08h BRT / 11h UTC)
-- cron: '0 11 12 * *'
-workflow_dispatch:
-inputs:
-fonte:
-description: 'Fonte de dados para coletar'
-required: true
-default: 'ian_findes'
-type: choice
-options:
-- ian_findes
-- iae_findes
-- icei_findes
-- ijsn_panorama
-- ijsn_servicos
-- novo_caged
-- todas
-modo_execucao:
-description: 'Modo de execução'
-required: true
-default: 'atualizar'
-type: choice
-options:
-- atualizar
-- apenas_tabular
-
-permissions:
-contents: write
-
-jobs:
-coletar_conjuntura_es:
-runs-on: ubuntu-latest
-timeout-minutes: 30
-
 steps:
-  - name: 1. Baixar repositório
+  - name: Baixar repositório
     uses: actions/checkout@v4
 
-  - name: 2. Configurar Python 3.11
+  - name: Configurar Python
     uses: actions/setup-python@v5
     with:
       python-version: '3.11'
 
-  - name: 3. Instalar dependências Python
+  - name: Instalar dependências
     run: |
-      pip install requests beautifulsoup4 openpyxl xlrd pandas pypdf pdfplumber py7zr
+      pip install requests beautifulsoup4 pdfplumber pypdf
 
-  - name: 4. Instalar Chromium (somente se a fonte exigir navegador)
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ian_findes' || inputs.fonte == 'ijsn_servicos' || inputs.fonte == 'novo_caged' || inputs.fonte == 'todas' }}
-    run: |
-      pip install playwright
-      playwright install chromium
-      playwright install-deps chromium
-
-  - name: 5. Coletar IAN-Findes (Ambiente de Negócios e Clusters)
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ian_findes' || inputs.fonte == 'todas' }}
+  - name: Executar coletor ICEI-ES
     env:
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-    run: python coletor_ian_findes.py
-
-  - name: 6. Coletar IAE-Findes (Planilhas Oficiais)
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'iae_findes' || inputs.fonte == 'todas' }}
-    env:
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-    run: python coletor_iae_findes.py
-
-  - name: 7. Coletar ICEI-ES (Confiança do Empresário Industrial)
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'icei_findes' || inputs.fonte == 'todas' }}
-    env:
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || (inputs.modo_execucao == 'apenas_tabular' && 'apenas_tabular' || 'mensal') }}
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
     run: python coletor_icei_findes.py
 
-  - name: 8. Coletar Panorama Econômico IJSN (Resumos Analíticos)
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ijsn_panorama' || inputs.fonte == 'todas' }}
-    env:
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-    run: python coletor_ijsn_conjuntura.py
-
-  - name: 9. Coletar IJSN Serviços
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ijsn_servicos' || inputs.fonte == 'todas' }}
-    env:
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-    run: python coletor_ijsn_servicos.py
-
-  - name: 10. Coletar Novo CAGED
-    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'novo_caged' || inputs.fonte == 'todas' }}
-    env:
-      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
-    run: python coletor_caged_powerbi.py
-
-  - name: 11. Salvar JSONs e CSVs atualizados no repositório
+  - name: Commit e push ICEI-ES
     run: |
-      git config --local user.email "github-actions[bot]@users.noreply.github.com"
-      git config --local user.name "Robô Conjuntura ES"
+      git config --global user.name 'Robô Pesquisas Findes'
+      git config --global user.email 'robo@gazeta.dados'
       mkdir -p dados
-      git add dados/
-      if ! git diff --staged --quiet; then
-        git commit -m "Atualização Conjuntura (${{ github.event.inputs.fonte \vert{}\vert{} 'todas' }}) -$(date +'%Y-%m-%d')"
-        for i in 1 2 3; do
-          git pull --rebase origin ${{ github.ref_name }} && git push origin${{ github.ref_name }} && break
-          sleep 3
-        done
-      else
-        echo "Nenhuma alteração nova em dados/ para comitar."
-      fi
+      for i in 1 2 3 4 5; do
+        git pull --rebase origin ${{ github.ref_name }} || true
+        git add dados/icei_findes_*
+        git diff --quiet && git diff --staged --quiet && exit 0
+        git commit -m "chore(findes): atualizar ICEI-ES [skip ci]" && git push origin ${{ github.ref_name }} && exit 0 || sleep 5
+      done
 
+
+coletar_sondagem_industrial:
+name: Sondagem Industrial (Geral)
+if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'sondagem_industrial' }}
+runs-on: ubuntu-latest
+timeout-minutes: 25
+
+steps:
+  - name: Baixar repositório
+    uses: actions/checkout@v4
+
+  - name: Configurar Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: Instalar dependências
+    run: |
+      pip install requests beautifulsoup4 pdfplumber pypdf
+
+  - name: Executar coletor Sondagem Industrial
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+    run: python coletor_sondagem_industrial_findes.py
+
+  - name: Commit e push Sondagem Industrial
+    run: |
+      git config --global user.name 'Robô Pesquisas Findes'
+      git config --global user.email 'robo@gazeta.dados'
+      mkdir -p dados
+      for i in 1 2 3 4 5; do
+        git pull --rebase origin ${{ github.ref_name }} || true
+        git add dados/sondagem_industrial_*
+        git diff --quiet && git diff --staged --quiet && exit 0
+        git commit -m "chore(findes): atualizar Sondagem Industrial [skip ci]" && git push origin ${{ github.ref_name }} && exit 0 || sleep 5
+      done
+
+
+coletar_sondagem_construcao:
+name: Sondagem Indústria da Construção
+if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'sondagem_construcao' }}
+runs-on: ubuntu-latest
+timeout-minutes: 25
+
+steps:
+  - name: Baixar repositório
+    uses: actions/checkout@v4
+
+  - name: Configurar Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: Instalar dependências
+    run: |
+      pip install requests beautifulsoup4 pdfplumber pypdf
+
+  - name: Executar coletor Sondagem da Construção
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+    run: python coletor_sondagem_construcao_findes.py
+
+  - name: Commit e push Sondagem da Construção
+    run: |
+      git config --global user.name 'Robô Pesquisas Findes'
+      git config --global user.email 'robo@gazeta.dados'
+      mkdir -p dados
+      for i in 1 2 3 4 5; do
+        git pull --rebase origin ${{ github.ref_name }} || true
+        git add dados/sondagem_construcao_*
+        git diff --quiet && git diff --staged --quiet && exit 0
+        git commit -m "chore(findes): atualizar Sondagem Construção [skip ci]" && git push origin ${{ github.ref_name }} && exit 0 || sleep 5
+      done
+
+
+coletar_sondagem_especial:
+name: Sondagem Especial (Temática)
+if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'sondagem_especial' }}
+runs-on: ubuntu-latest
+timeout-minutes: 25
+
+steps:
+  - name: Baixar repositório
+    uses: actions/checkout@v4
+
+  - name: Configurar Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: Instalar dependências
+    run: |
+      pip install requests beautifulsoup4 pdfplumber pypdf
+
+  - name: Executar coletor Sondagem Especial
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+    run: python coletor_sondagem_especial_findes.py
+
+  - name: Commit e push Sondagem Especial
+    run: |
+      git config --global user.name 'Robô Pesquisas Findes'
+      git config --global user.email 'robo@gazeta.dados'
+      mkdir -p dados
+      for i in 1 2 3 4 5; do
+        git pull --rebase origin ${{ github.ref_name }} || true
+        git add dados/sondagem_especial_*
+        git diff --quiet && git diff --staged --quiet && exit 0
+        git commit -m "chore(findes): atualizar Sondagem Especial [skip ci]" && git push origin ${{ github.ref_name }} && exit 0 || sleep 5
+      done
+
+
+coletar_semana_economica:
+name: A Semana Econômica (Boletim Semanal)
+if: ${{ github.event_name == 'schedule' || inputs.pesquisa == 'todas' || inputs.pesquisa == 'semana_economica' }}
+runs-on: ubuntu-latest
+timeout-minutes: 35
+
+steps:
+  - name: Baixar repositório
+    uses: actions/checkout@v4
+
+  - name: Configurar Python
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: Instalar dependências
+    run: |
+      pip install requests beautifulsoup4 pdfplumber pypdf
+
+  - name: Executar coletor A Semana Econômica
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || inputs.modo }}
+    run: python coletor_semana_economica_findes.py
+
+  - name: Commit e push A Semana Econômica
+    run: |
+      git config --global user.name 'Robô Pesquisas Findes'
+      git config --global user.email 'robo@gazeta.dados'
+      mkdir -p dados
+      for i in 1 2 3 4 5; do
+        git pull --rebase origin ${{ github.ref_name }} || true
+        git add dados/semana_economica_*
+        git diff --quiet && git diff --staged --quiet && exit 0
+        git commit -m "chore(findes): atualizar A Semana Econômica [skip ci]" && git push origin ${{ github.ref_name }} && exit 0 || sleep 5
+      done
