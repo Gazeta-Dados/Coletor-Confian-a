@@ -23,8 +23,8 @@ try:
 except ImportError:
     TEM_PYPDF = False
 
-# Modos: 'mensal', 'historico_completo', 'teste_rapido', 'apenas_tabular'
-MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal").strip().lower()
+# Modos: 'historico_completo' (padrão com checkpoint SHA-256), 'mensal', 'teste_rapido', 'apenas_tabular'
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "historico_completo").strip().lower()
 IGNORAR_CHECKPOINT = os.getenv("IGNORAR_CHECKPOINT", "false").lower() == "true"
 
 AGORA = datetime.now()
@@ -181,9 +181,11 @@ def localizar_edicoes_sondagem_industrial():
 
         titulo_link = limpar_texto(a.get_text(" ", strip=True))
         nome_arq = os.path.basename(full_url.split("?")[0])
-        low_comb = normalizar_chave(f"{titulo_link} {nome_arq}")
+        card_pai = a.find_parent(["article", "div", "li", "section"])
+        texto_card = limpar_texto(card_pai.get_text(" ", strip=True)) if card_pai and len(card_pai.get_text()) < 300 else ""
+        low_comb = normalizar_chave(f"{titulo_link} {texto_card} {nome_arq}")
 
-        if not any(k in low_comb for k in ("sondagem", "industrial", "edicao", "trimestre")):
+        if any(k in low_comb for k in ("privacidade", "lgpd", "compliance", "ouvidoria")):
             continue
 
         ano_painel = None
@@ -201,7 +203,7 @@ def localizar_edicoes_sondagem_industrial():
         ano_upload = int(m_upload.group(1)) if m_upload else None
 
         ano, tri_num, tri_str, comp = extrair_ano_trimestre(
-            titulo_link, ano_fallback=ano_painel or ano_upload
+            f"{titulo_link} {texto_card}", ano_fallback=ano_painel or ano_upload
         )
         if not tri_num:
             ano, tri_num, tri_str, comp = extrair_ano_trimestre(
@@ -219,7 +221,7 @@ def localizar_edicoes_sondagem_industrial():
             "trimestre_num": tri_num,
             "trimestre": tri_str,
             "competencia": comp,
-            "titulo": titulo_link or nome_arq,
+            "titulo": titulo_link if len(titulo_link) >= 5 else (texto_card or nome_arq),
             "arquivo": nome_arq,
             "url": full_url,
         })
@@ -293,7 +295,6 @@ def extrair_metricas_industrial(doc_pdf):
     texto_limpo = limpar_texto(texto_completo)
     texto_norm = normalizar_chave(texto_limpo)
 
-    # Indicadores de desempenho, capacidade, estoques, finanças e expectativas (0 a 100 pontos; UCI em %)
     producao_es = buscar_valor_regex(
         texto_norm,
         [
@@ -381,7 +382,6 @@ def extrair_metricas_industrial(doc_pdf):
     m_per = re.search(r"per[ií]odo de coleta\s*:\s*([^.\n]{5,70})", texto_limpo, flags=re.I)
     periodo_coleta = limpar_texto(m_per.group(1)) if m_per else ""
 
-    # Tabelas estruturadas do PDF + preenchimento complementar
     linhas_tabular = []
     for t_idx, tbl in enumerate(doc_pdf.get("tabelas", []), start=1):
         linhas = tbl.get("linhas") or []
@@ -421,7 +421,6 @@ def extrair_metricas_industrial(doc_pdf):
                     elif "intencao de investimento" in rot_norm and intencao_inv_es is None:
                         intencao_inv_es = v_num
 
-    # Ranking de principais problemas da indústria capixaba
     problemas_edicao = []
     problemas_conhecidos = [
         "Elevada carga tributária",
