@@ -23,8 +23,8 @@ try:
 except ImportError:
     TEM_PYPDF = False
 
-# Modos: 'mensal', 'historico_completo', 'teste_rapido', 'apenas_tabular'
-MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal").strip().lower()
+# Modos: 'historico_completo' (padrão com checkpoint SHA-256), 'mensal', 'teste_rapido', 'apenas_tabular'
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "historico_completo").strip().lower()
 IGNORAR_CHECKPOINT = os.getenv("IGNORAR_CHECKPOINT", "false").lower() == "true"
 
 AGORA = datetime.now()
@@ -167,9 +167,10 @@ def localizar_edicoes_sondagem_especial():
 
         titulo_link = limpar_texto(a.get_text(" ", strip=True))
         nome_arq = os.path.basename(full_url.split("?")[0])
-        low_comb = normalizar_chave(f"{titulo_link} {nome_arq}")
+        card_pai = a.find_parent(["article", "div", "li", "section"])
+        texto_card = limpar_texto(card_pai.get_text(" ", strip=True)) if card_pai and len(card_pai.get_text()) < 300 else ""
+        low_comb = normalizar_chave(f"{titulo_link} {texto_card} {nome_arq}")
 
-        # Ignora links institucionais de rodapé/política de privacidade
         if any(k in low_comb for k in ("privacidade", "lgpd", "compliance", "ouvidoria")):
             continue
 
@@ -188,11 +189,14 @@ def localizar_edicoes_sondagem_especial():
         ano_upload = int(m_upload.group(1)) if m_upload else None
         mes_upload = int(m_upload.group(2)) if m_upload else 0
 
-        m_ano_txt = re.search(r"\b(20\d{2})\b", f"{titulo_link} {nome_arq}")
+        m_ano_txt = re.search(r"\b(20\d{2})\b", f"{titulo_link} {texto_card} {nome_arq}")
         ano_txt = int(m_ano_txt.group(1)) if m_ano_txt else None
 
         ano = ano_painel or ano_txt or ano_upload or 0
-        titulo_limpo = titulo_link or os.path.splitext(nome_arq)[0].replace("-", " ").replace("_", " ")
+        titulo_limpo = (
+            titulo_link if len(titulo_link) >= 5
+            else (texto_card or os.path.splitext(nome_arq)[0].replace("-", " ").replace("_", " "))
+        )
         chave_id = f"{ano:04d}_{mes_upload:02d}_{gerar_slug(titulo_limpo)}"
 
         vistos.add(full_url)
@@ -297,7 +301,6 @@ def extrair_dados_edicao_especial(doc_pdf):
     m_per = re.search(r"per[ií]odo de coleta\s*:\s*([^.\n]{5,70})", texto_limpo, flags=re.I)
     periodo_coleta = limpar_texto(m_per.group(1)) if m_per else ""
 
-    # Destaques percentuais citados no texto
     achados_pct = re.findall(r"(\d{1,3}(?:[,.]\d)?\s*%)", texto_limpo)
     pcts_unicos = []
     for a in achados_pct:
@@ -323,7 +326,6 @@ def extrair_dados_edicao_especial(doc_pdf):
         "url_pdf": doc_pdf.get("url", ""),
     }
 
-    # Extração tabular de todas as tabelas estruturadas dentro dos PDFs
     linhas_tabular = []
     for t_idx, tbl in enumerate(doc_pdf.get("tabelas", []), start=1):
         linhas = tbl.get("linhas") or []
