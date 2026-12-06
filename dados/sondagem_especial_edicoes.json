@@ -1,0 +1,36 @@
+[
+  {
+    "fonte": "Sondagem Especial - Observatório Findes / CNI",
+    "codigo_ibge": "32",
+    "uf": "ES",
+    "ano": 2021,
+    "mes_publicacao": 10,
+    "titulo_tema": "download-direto-svg Sondagem Especial | Programas do Governo",
+    "numero_edicao": null,
+    "amostra_total_empresas": 96,
+    "periodo_coleta": "01 a 13 de julho 2021",
+    "total_paginas": 4,
+    "total_tabelas_extraidas": 0,
+    "destaques_percentuais": "45,7%; 79,8%; 8,5%; 37,5%; 31,9%; 11%; 25%; 10%; 46,6%; 7,4%; 28,6%; 35,3%; 25,7%; 76%; 99%",
+    "resumo_executivo": "A tomados pela pandemia em 2021, uma nova rodada de medidas partir dos impactos decorrentes da pandemia de Covid-19, os provisórias foi criada: MP 1.045 e MP 1.046.¹ Assim, a pesquisa setores econômicos vêm sendo fortemente impactados pelas identificou o nível de adesão das indústrias a estes programas. A fim de preservar os empregos e Adesão ao BEm 45,7%dosempresárioscapixabaspesquisadosafirmaramnãoter entreindústriaspesquisadasnoES,79,8%nãoaderiramaoBEm. Por sua vez, a redução da jornada foi aderida por o sudeste, a não adesão foi um pouco maior (46,6%), enquanto 7,4% das empresas, em que 28,6% informaram ter impactado de 35,3% realizaram redução da jornada e 25,7% suspenderam 76% a 99% dos funcionários, o mesmo percentual de empresas contratos de trabalho. apontou que a redução atingiu entre 51% a 75% e também 28,6% informou ter atingido entre 11% a 25% dos empregados. ¹A MP 1.045/21...",
+    "arquivo_origem": "Sondagem-Especial-Programas-do-Governo-Ago2021.pdf",
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/Sondagem-Especial-Programas-do-Governo-Ago2021.pdf"
+  },
+  {
+    "fonte": "Sondagem Especial - Observatório Findes / CNI",
+    "codigo_ibge": "32",
+    "uf": "ES",
+    "ano": 2020,
+    "mes_publicacao": 10,
+    "titulo_tema": "Sondagem Especial | Insumos e materias primas (Out2020)",
+    "numero_edicao": null,
+    "amostra_total_empresas": 82,
+    "periodo_coleta": "01 a 14 de outubro 2020",
+    "total_paginas": 4,
+    "total_tabelas_extraidas": 4,
+    "destaques_percentuais": "76%; 64,5%; 76,2%; 46,8%; 68%; 41,9%; 50%; 56%; 51%; 100%; 44%; 44,4%; 41,7%; 7%; 38,9%",
+    "resumo_executivo": "maior que a capacidade do fornecedor (46,8%) e preço elevado Para o Brasil, entre as 1.855 indústrias pesquisadas, 68% delas por razões de oferta e demanda (41,9%). Entre os industriais enfrentaram dificuldades de obter insumos ou matérias-primas no capixabas, 50% relatou utilizar regularmente insumos importados, mercado doméstico e 56% das empresas que importam insumos entre estes, 51% afirmaram que estão com dificuldade para obter relataram problemas ao comprá-los. Dificuldades para atender a demanda Em relação à sua própria demanda,44%dasempresasconsultadas atender os seus clientes são a demanda maior que a capacidade de noEspíritoSantoinformaramencontraralgumadificuldadeem produção (44,4%); a falta de estoque (41,7%); e não poder atenderà demanda dosseusclientes, 7% delas afirmaram que aumentar a produção (38,9%). Com resultados similares, 44% dos grande parte da demanda não está...",
+    "arquivo_origem": "1.-Sondagem-Especial-Insumos-e-materias-primas-Out2020.pdf",
+    "url_pdf": "https://observatoriofindes.com.br/wp-content/uploads/2024/10/1.-Sondagem-Especial-Insumos-e-materias-primas-Out2020.pdf"
+  }
+]
