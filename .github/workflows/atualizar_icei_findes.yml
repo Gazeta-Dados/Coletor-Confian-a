@@ -1,1 +1,110 @@
+name: Robô Conjuntura Econômica ES
+
+on:
+schedule:
+# Execução automática mensal (dia 12 às 08h BRT / 11h UTC)
+- cron: '0 11 12 * *'
+workflow_dispatch:
+inputs:
+fonte:
+description: 'Fonte de dados para coletar'
+required: true
+default: 'ian_findes'
+type: choice
+options:
+- ian_findes
+- iae_findes
+- icei_findes
+- ijsn_panorama
+- ijsn_servicos
+- novo_caged
+- todas
+modo_execucao:
+description: 'Modo de execução'
+required: true
+default: 'atualizar'
+type: choice
+options:
+- atualizar
+- apenas_tabular
+
+permissions:
+contents: write
+
+jobs:
+coletar_conjuntura_es:
+runs-on: ubuntu-latest
+timeout-minutes: 30
+
+steps:
+  - name: 1. Baixar repositório
+    uses: actions/checkout@v4
+
+  - name: 2. Configurar Python 3.11
+    uses: actions/setup-python@v5
+    with:
+      python-version: '3.11'
+
+  - name: 3. Instalar dependências Python
+    run: |
+      pip install requests beautifulsoup4 openpyxl xlrd pandas pypdf pdfplumber py7zr
+
+  - name: 4. Instalar Chromium (somente se a fonte exigir navegador)
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ian_findes' || inputs.fonte == 'ijsn_servicos' || inputs.fonte == 'novo_caged' || inputs.fonte == 'todas' }}
+    run: |
+      pip install playwright
+      playwright install chromium
+      playwright install-deps chromium
+
+  - name: 5. Coletar IAN-Findes (Ambiente de Negócios e Clusters)
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ian_findes' || inputs.fonte == 'todas' }}
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_ian_findes.py
+
+  - name: 6. Coletar IAE-Findes (Planilhas Oficiais)
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'iae_findes' || inputs.fonte == 'todas' }}
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_iae_findes.py
+
+  - name: 7. Coletar ICEI-ES (Confiança do Empresário Industrial)
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'icei_findes' || inputs.fonte == 'todas' }}
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'mensal' || (inputs.modo_execucao == 'apenas_tabular' && 'apenas_tabular' || 'mensal') }}
+    run: python coletor_icei_findes.py
+
+  - name: 8. Coletar Panorama Econômico IJSN (Resumos Analíticos)
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ijsn_panorama' || inputs.fonte == 'todas' }}
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_ijsn_conjuntura.py
+
+  - name: 9. Coletar IJSN Serviços
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'ijsn_servicos' || inputs.fonte == 'todas' }}
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_ijsn_servicos.py
+
+  - name: 10. Coletar Novo CAGED
+    if: ${{ github.event_name == 'schedule' || inputs.fonte == 'novo_caged' || inputs.fonte == 'todas' }}
+    env:
+      MODO_EXECUCAO: ${{ github.event_name == 'schedule' && 'atualizar' || inputs.modo_execucao }}
+    run: python coletor_caged_powerbi.py
+
+  - name: 11. Salvar JSONs e CSVs atualizados no repositório
+    run: |
+      git config --local user.email "github-actions[bot]@users.noreply.github.com"
+      git config --local user.name "Robô Conjuntura ES"
+      mkdir -p dados
+      git add dados/
+      if ! git diff --staged --quiet; then
+        git commit -m "Atualização Conjuntura (${{ github.event.inputs.fonte \vert{}\vert{} 'todas' }}) -$(date +'%Y-%m-%d')"
+        for i in 1 2 3; do
+          git pull --rebase origin ${{ github.ref_name }} && git push origin${{ github.ref_name }} && break
+          sleep 3
+        done
+      else
+        echo "Nenhuma alteração nova em dados/ para comitar."
+      fi
 
