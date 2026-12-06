@@ -23,8 +23,8 @@ try:
 except ImportError:
     TEM_PYPDF = False
 
-# Modos de execução (padrão TCE-ES): 'mensal', 'historico_completo', 'teste_rapido', 'apenas_tabular'
-MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "mensal").strip().lower()
+# Modos de execução: 'historico_completo' (padrão com checkpoint SHA-256), 'mensal', 'teste_rapido', 'apenas_tabular'
+MODO_EXECUCAO = os.getenv("MODO_EXECUCAO", "historico_completo").strip().lower()
 IGNORAR_CHECKPOINT = os.getenv("IGNORAR_CHECKPOINT", "false").lower() == "true"
 
 AGORA = datetime.now()
@@ -176,7 +176,6 @@ def localizar_edicoes_icei():
     resp.raise_for_status()
     soup = BeautifulSoup(resp.text, "html.parser")
 
-    # Mapeia abas/painéis de ano do Elementor/WordPress (2026, 2025, 2024...)
     mapa_anos_paineis = {}
     anos_tabs = []
     for el in soup.find_all(["button", "a", "div", "li", "span"]):
@@ -203,21 +202,18 @@ def localizar_edicoes_icei():
     for a in soup.find_all("a", href=True):
         href = a["href"].strip()
         full_url = urljoin(URL_ICEI_FINDES, href)
-        if full_url in vistos:
-            continue
-
-        if ".pdf" not in full_url.lower():
+        if full_url in vistos or ".pdf" not in full_url.lower():
             continue
 
         titulo_link = limpar_texto(a.get_text(" ", strip=True))
         nome_arq = os.path.basename(full_url.split("?")[0])
-        texto_comb = f"{titulo_link} {nome_arq}"
-        low_comb = normalizar_chave(texto_comb)
+        card_pai = a.find_parent(["article", "div", "li", "section"])
+        texto_card = limpar_texto(card_pai.get_text(" ", strip=True)) if card_pai and len(card_pai.get_text()) < 300 else ""
+        low_comb = normalizar_chave(f"{titulo_link} {texto_card} {nome_arq}")
 
-        if "icei" not in low_comb and "confianca" not in low_comb:
+        if any(k in low_comb for k in ("privacidade", "lgpd", "compliance", "ouvidoria")):
             continue
 
-        # Descobre o ano no painel pai como fallback
         ano_painel = None
         curr = a.parent
         for _ in range(7):
@@ -229,7 +225,7 @@ def localizar_edicoes_icei():
                 break
             curr = curr.parent
 
-        ano, mes_num = extrair_mes_ano(titulo_link)
+        ano, mes_num = extrair_mes_ano(f"{titulo_link} {texto_card}")
         if not ano or not mes_num:
             ano, mes_num = extrair_mes_ano(nome_arq)
 
@@ -246,12 +242,11 @@ def localizar_edicoes_icei():
             "mes_num": mes_num,
             "mes": MESES_NOME[mes_num],
             "competencia": f"{MESES_NOME[mes_num]}/{ano}",
-            "titulo": titulo_link or nome_arq,
+            "titulo": titulo_link if len(titulo_link) >= 5 else (texto_card or nome_arq),
             "arquivo": nome_arq,
             "url": full_url,
         })
 
-    # Ordena do mais recente para o mais antigo e remove duplicatas da mesma competência
     edicoes.sort(key=lambda x: (x["ano"], x["mes_num"]), reverse=True)
     unicas = {}
     for ed in edicoes:
@@ -306,7 +301,6 @@ def extrair_conteudo_pdf(conteudo_bytes):
 
 
 def extrair_numeros_linha_tabela(texto_linha):
-    """Retorna todos os números decimais válidos (0..100) em uma linha de tabela."""
     achados = re.findall(r"\b(\d{1,2}[,.]\d|\d{2,3})\b", texto_linha)
     nums = []
     for a in achados:
@@ -317,10 +311,6 @@ def extrair_numeros_linha_tabela(texto_linha):
 
 
 def extrair_tabela1_componentes(doc_pdf):
-    """
-    Extrai a Tabela 1 (Componentes do ICEI - Espírito Santo e Brasil) para o mês atual,
-    além de capturar os meses de referência (mês anterior e mesmo mês do ano anterior) para eventual preenchimento.
-    """
     res_atual = {
         "icei_es": None,
         "icei_condicoes_atuais_es": None,
@@ -331,7 +321,6 @@ def extrair_tabela1_componentes(doc_pdf):
     }
     referencias_extras = {}
 
-    # 1. Tentativa via tabelas estruturadas do pdfplumber
     for tbl in doc_pdf.get("tabelas", []):
         linhas = tbl.get("linhas") or []
         texto_tbl = normalizar_chave(" ".join(" ".join(r) for r in linhas))
@@ -376,7 +365,6 @@ def extrair_tabela1_componentes(doc_pdf):
                         ref[campo_es] = vals[idx_es]
                         ref[campo_br] = vals[idx_br]
 
-    # 2. Fallback via texto corrido das páginas (cobre PDFs onde a tabela não tem bordas desenhadas)
     if res_atual["icei_es"] is None or res_atual["icei_expectativas_es"] is None:
         texto_completo = "\n".join(p.get("texto", "") for p in doc_pdf.get("paginas", []))
         for linha in texto_completo.splitlines():
@@ -407,16 +395,13 @@ def buscar_valor_por_padroes(texto, padroes):
 
 
 def extrair_metricas_edicao(doc_pdf):
-    """Extrai todas as métricas estruturadas de uma edição mensal do ICEI-ES."""
     texto_paginas = [p.get("texto", "") for p in doc_pdf.get("paginas", [])]
     texto_completo = "\n".join(texto_paginas)
     texto_limpo = limpar_texto(texto_completo)
     texto_norm = normalizar_chave(texto_limpo)
 
-    # 1. Tabela 1 (Componentes ES e Brasil)
     comp, refs_extras = extrair_tabela1_componentes(doc_pdf)
 
-    # Fallback textual caso alguma edição antiga tenha layout sem a Tabela 1 de 6 colunas
     if comp["icei_es"] is None:
         comp["icei_es"] = buscar_valor_por_padroes(
             texto_norm,
@@ -447,7 +432,6 @@ def extrair_metricas_edicao(doc_pdf):
             ],
         )
 
-    # 2. Média histórica do ICEI-ES
     media_hist = buscar_valor_por_padroes(
         texto_norm,
         [
@@ -455,8 +439,6 @@ def extrair_metricas_edicao(doc_pdf):
         ],
     )
 
-    # 3. Subíndices detalhados (Economia Brasileira, Economia Estadual/Capixaba e Própria Empresa)
-    # Divide o texto em blocos de Condições Atuais e Expectativas (normalmente página 3)
     texto_p3 = normalizar_chave(limpar_texto(texto_paginas[2])) if len(texto_paginas) >= 3 else texto_norm
 
     bloco_cond = texto_p3
@@ -509,7 +491,6 @@ def extrair_metricas_edicao(doc_pdf):
         ],
     )
 
-    # 4. Metadados da publicação (Número, Perfil da Amostra, Período de Coleta)
     m_num_ed = re.search(r"n[uú]mero\s*(\d+)", texto_limpo, flags=re.I)
     edicao_num = int(m_num_ed.group(1)) if m_num_ed else None
 
@@ -585,7 +566,6 @@ def exportar_tabelas(base_bruta):
         for k_ref, v_ref in refs_extras.items():
             mapa_refs.setdefault(k_ref, {}).update(v_ref)
 
-    # Preenche lacunas de meses que eventualmente não tenham PDF publicado usando a Tabela 1 das edições seguintes
     for k_ref, v_ref in mapa_refs.items():
         if k_ref not in mapa_mensal and v_ref.get("icei_es") is not None:
             ano_r = v_ref["ano"]
@@ -624,7 +604,6 @@ def exportar_tabelas(base_bruta):
                 "url_pdf": "",
             }
 
-    # Calcula variações mensal (m/m-1) e interanual (m/m-12) em pontos
     for chave_comp, reg in mapa_mensal.items():
         val_atual = reg.get("icei_es")
         if val_atual is None:
@@ -658,7 +637,6 @@ def exportar_tabelas(base_bruta):
     salvar_json(ARQUIVO_MENSAL_JSON, linhas_mensais)
     salvar_csv(ARQUIVO_MENSAL_CSV, linhas_mensais, colunas_mensal)
 
-    # Gera também visão tabular longa (tidy) ideal para gráficos comparativos ES x Brasil e subíndices
     mapa_indicadores_longo = [
         ("icei_es", "Espírito Santo", "Geral", "ICEI Geral"),
         ("icei_condicoes_atuais_es", "Espírito Santo", "Componente", "ICEI - Condições Atuais"),
